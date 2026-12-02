@@ -19,7 +19,7 @@ public class ContactDataBaseAdapter {
     final String CONTACT_NO=" CONTACT_NAME=?";
     final String CONTACT_MAIL=" CONTACT_NAME=?";
 
-    static final String DATABASE_CREATE = "create table " + "CONTACTS" + "( " + "ID" + " integer primary key autoincrement," + "CONTACT_NAME  text, CONTACT_NO  text,CONTACT_MAIL text ); ";
+    public static final String DATABASE_CREATE = "create table " + "CONTACTS" + "( " + "ID" + " integer primary key autoincrement," + "CONTACT_NAME  text, CONTACT_NO  text,CONTACT_MAIL text ); ";
     public SQLiteDatabase db;
     private final Context context;
     private DataBaseHelper dbHelper;

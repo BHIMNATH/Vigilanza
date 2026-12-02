@@ -77,8 +77,10 @@ public class BackgroundWorker extends AsyncTask<String,String,String> {
 
     @Override
     protected void onPostExecute(String aVoid) {
-        load.dismiss();
-        if(result.trim().equals("ERROR")){
+        if (load != null && load.isShowing()) {
+            load.dismiss();
+        }
+        if (result == null || result.trim().equals("ERROR")) {
             Toast.makeText(context,"Enter Correct Email/Password",Toast.LENGTH_LONG).show();
            // i=new Intent(context,Login.class);
         }

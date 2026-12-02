@@ -32,6 +32,5 @@ public class TapReceiver extends BroadcastReceiver {
             Toast.makeText(context,"You tapped button",Toast.LENGTH_LONG).show();
             //context.startActivity(Login.class);
         }
-        throw new UnsupportedOperationException("Not yet implemented");
     }
 }

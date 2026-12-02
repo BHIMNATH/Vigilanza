@@ -26,7 +26,7 @@
         android:orientation="vertical"
         android:paddingLeft="50dp"
         android:paddingRight="50dp"
-        android:layout_below="@+id/textView10"
+        android:layout_below="@+id/textView2"
         android:layout_marginTop="28dp">
 
 

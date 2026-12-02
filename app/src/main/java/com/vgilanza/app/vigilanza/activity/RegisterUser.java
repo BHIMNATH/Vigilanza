@@ -39,7 +39,14 @@ public class RegisterUser extends AsyncTask<String, Void, String> {
         @Override
         protected void onPostExecute(String s) {
             super.onPostExecute(s);
-            loading.dismiss();
+            if (loading != null && loading.isShowing()) {
+                loading.dismiss();
+            }
+            if (s != null) {
+                Toast.makeText(context, "Success", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(context, "Error", Toast.LENGTH_SHORT).show();
+            }
         }
 
         @Override
@@ -51,14 +58,10 @@ public class RegisterUser extends AsyncTask<String, Void, String> {
                 HttpURLConnection con = (HttpURLConnection) url.openConnection();
                 bufferedReader = new BufferedReader(new InputStreamReader(con.getInputStream()));
 
-                String result;
-
-                result = bufferedReader.readLine();
-                Toast.makeText(context, "Success", Toast.LENGTH_SHORT).show();
+                String result = bufferedReader.readLine();
                 return result;
             }
             catch(Exception e){
-                Toast.makeText(context, "Error", Toast.LENGTH_SHORT).show();
                 return null;
             }
         }

@@ -11,9 +11,9 @@ import android.media.MediaRecorder;
 import android.net.Uri;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.support.annotation.NonNull;
-import android.support.v4.app.ActivityCompat;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -27,7 +27,6 @@ import com.vgilanza.app.vigilanza.R;
 
 import java.io.IOException;
 import java.io.File;
-import java.util.jar.Manifest;
 
 public class Capture extends AppCompatActivity {
     private static String outputFile=null;
@@ -58,7 +57,7 @@ public class Capture extends AppCompatActivity {
         stopRecord.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                onStop();
+                stopRecording();
             }
         });
         mPlay.setOnClickListener(new View.OnClickListener() {
@@ -87,14 +86,18 @@ public class Capture extends AppCompatActivity {
         Toast.makeText(getApplicationContext(),"Recording started.....",Toast.LENGTH_LONG).show();
     }
 
+    public void stopRecording() {
+        mVideoRecorder=null;
+        startRecord.setEnabled(true);
+        stopRecord.setEnabled(false);
+        mPlay.setEnabled(true);
+        Toast.makeText(getApplicationContext(),"Video Recorded Successfully ",Toast.LENGTH_LONG).show();
+    }
+
     @Override
     protected void onStop() {
         super.onStop();
         mVideoRecorder=null;
-        //myAudioRecorder=null;
-        startRecord.setEnabled(false);
-        mPlay.setEnabled(true);
-        Toast.makeText(getApplicationContext(),"Video Recorded Successfully ",Toast.LENGTH_LONG).show();
     }
 
     public void play(){
@@ -113,8 +116,11 @@ public class Capture extends AppCompatActivity {
     }
     public void stopPlay(){
         try{
-            mPlayer.stop();
-            mPlayer.release();
+            if (mPlayer != null) {
+                mPlayer.stop();
+                mPlayer.release();
+                mPlayer = null;
+            }
         }
         catch (IllegalStateException e){
             e.printStackTrace();

@@ -36,7 +36,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String CREATE_LOGIN_TABLE = "CREATE_TABLE "+TABLE_USER+"("+KEY_ID+" INTEGER PRIMARY KEY,"+KEY_NAME+" TEXT,"+KEY_EMAIL+" TEXT UNIQUE,"+KEY_UID+" TEXT,"+KEY_CREATED_AT+" TEXT,"+KEY_MOBILE_NO+" INTEGER UNIQUE,"+KEY_RECOVERY_NO+" INTEGER"+")";
+        String CREATE_LOGIN_TABLE = "CREATE TABLE "+TABLE_USER+"("+KEY_ID+" INTEGER PRIMARY KEY,"+KEY_NAME+" TEXT,"+KEY_EMAIL+" TEXT UNIQUE,"+KEY_UID+" TEXT,"+KEY_CREATED_AT+" TEXT,"+KEY_MOBILE_NO+" INTEGER UNIQUE,"+KEY_RECOVERY_NO+" INTEGER"+")";
         db.execSQL(CREATE_LOGIN_TABLE);
         Log.d(TAG,"Database tables created");
     }
@@ -72,12 +72,19 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
         cursor.moveToFirst();//move to first row
         if(cursor.getCount()>0){
-            user.put("name",cursor.getString(2));
-            user.put("email",cursor.getString(3));
-            user.put("uid",cursor.getString(4));
-            user.put("created_at",cursor.getString(7));
-            user.put("mobile_no",cursor.getString(9));
-            user.put("recovery_no",cursor.getString(10));
+            int nameIndex = cursor.getColumnIndex(KEY_NAME);
+            int emailIndex = cursor.getColumnIndex(KEY_EMAIL);
+            int uidIndex = cursor.getColumnIndex(KEY_UID);
+            int createdIndex = cursor.getColumnIndex(KEY_CREATED_AT);
+            int mobileIndex = cursor.getColumnIndex(KEY_MOBILE_NO);
+            int recoveryIndex = cursor.getColumnIndex(KEY_RECOVERY_NO);
+
+            if (nameIndex != -1) user.put("name", cursor.getString(nameIndex));
+            if (emailIndex != -1) user.put("email", cursor.getString(emailIndex));
+            if (uidIndex != -1) user.put("uid", cursor.getString(uidIndex));
+            if (createdIndex != -1) user.put("created_at", cursor.getString(createdIndex));
+            if (mobileIndex != -1) user.put("mobile_no", cursor.getString(mobileIndex));
+            if (recoveryIndex != -1) user.put("recovery_no", cursor.getString(recoveryIndex));
         }
         cursor.close();
         db.close();
